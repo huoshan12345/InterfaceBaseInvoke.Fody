@@ -1,6 +1,6 @@
 ﻿namespace InterfaceBaseInvoke.Fody.Processing;
 
-public sealed class References
+internal sealed class References
 {
     public TypeReferences Types { get; }
     public MethodReferences Methods { get; }
@@ -12,13 +12,13 @@ public sealed class References
     }
 }
 
-public sealed class TypeReferences(ModuleWeavingContext context)
+internal sealed class TypeReferences(ModuleWeavingContext context)
 {
     public TypeReference RuntimeMethodHandle { get; } = context.ImportReference(typeof(RuntimeMethodHandle));
     public TypeReference IntPtr { get; } = context.ImportReference(typeof(IntPtr));
 }
 
-public sealed class MethodReferences(ModuleWeavingContext context, TypeReferences types)
+internal sealed class MethodReferences(ModuleWeavingContext context, TypeReferences types)
 {
     public MethodReference FunctionPointer { get; } = MethodRefBuilder.MethodByNameAndSignature(
         context, types.RuntimeMethodHandle, nameof(RuntimeMethodHandle.GetFunctionPointer), 0, types.IntPtr.ToTypeRefBuilder(context), []).Build();

@@ -2,7 +2,7 @@
 
 namespace InterfaceBaseInvoke.Tests.Support;
 
-public static class ModuleDefinitionExtensions
+internal static class ModuleDefinitionExtensions
 {
     public static ModuleWeavingContext CreateWeavingContext(this ModuleDefinition module)
     {

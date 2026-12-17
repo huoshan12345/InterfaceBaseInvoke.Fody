@@ -21,7 +21,6 @@
   </Folder>
   <Folder Name="/src/">
     <File Path="src/Directory.Build.props" />
-    <File Path="src/MoreFodyHelpers.props" />
     <Project Path="src/InterfaceBaseInvoke.Fody/InterfaceBaseInvoke.Fody.csproj" />
     <Project Path="src/InterfaceBaseInvoke/InterfaceBaseInvoke.csproj">
       <BuildDependency Project="src/InterfaceBaseInvoke.Fody/InterfaceBaseInvoke.Fody.csproj" />
